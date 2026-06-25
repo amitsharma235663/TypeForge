@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>TypeForge – Premium Typing Speed Test</title>
+  <meta name="description" content="Test and improve your typing speed with TypeForge. Real-time WPM tracking, accuracy analysis, leaderboard, achievements, and multiple themes. Free typing speed test online." />
+  <meta name="keywords" content="typing speed test, WPM test, typing practice, keyboard speed, typing accuracy" />
+  <meta name="author" content="TypeForge" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://typeforge.app/" />
+
+  <!-- Open Graph Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TypeForge – Premium Typing Speed Test" />
+  <meta property="og:description" content="Test and improve your typing speed with real-time stats, leaderboard, and achievements." />
+  <meta property="og:url" content="https://typeforge.app/" />
+  <meta property="og:image" content="https://typeforge.app/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TypeForge – Premium Typing Speed Test" />
+  <meta name="twitter:description" content="Test and improve your typing speed with real-time stats, leaderboard, and achievements." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌨️</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       BACKGROUND ORBS (ambient gradient blobs)
+  ============================================================ -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ============================================================
+       HEADER / NAV
+  ============================================================ -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="TypeForge home">
+        <span class="logo-icon">⌨</span>
+        <span class="logo-text">Type<strong>Forge</strong></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="test" aria-current="page">Test</button>
+        <button class="nav-btn" data-tab="leaderboard">Leaderboard</button>
+        <button class="nav-btn" data-tab="progress">Progress</button>
+        <button class="nav-btn" data-tab="achievements">Achievements</button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Sound toggle -->
+        <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound (Mute/Unmute)">
+          <svg id="soundOnIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg id="soundOffIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+
+        <!-- Settings -->
+        <button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main" role="main">
+
+    <!-- ---- TEST TAB ---- -->
+    <section id="tab-test" class="tab-content active" aria-label="Typing test">
+
+      <!-- Controls Bar -->
+      <div class="controls-bar glass" role="group" aria-label="Test options">
+        <!-- Difficulty -->
+        <div class="control-group" role="group" aria-label="Difficulty">
+          <span class="control-label">Difficulty</span>
+          <div class="pill-group" role="radiogroup" aria-label="Difficulty level">
+            <button class="pill active" data-type="difficulty" data-value="easy" role="radio" aria-checked="true">Easy</button>
+            <button class="pill" data-type="difficulty" data-value="medium" role="radio" aria-checked="false">Medium</button>
+            <button class="pill" data-type="difficulty" data-value="hard" role="radio" aria-checked="false">Hard</button>
+          </div>
+        </div>
+
+        <div class="control-divider" aria-hidden="true"></div>
+
+        <!-- Timer -->
+        <div class="control-group" role="group" aria-label="Timer duration">
+          <span class="control-label">Time</span>
+          <div class="pill-group" role="radiogroup" aria-label="Timer duration">
+            <button class="pill" data-type="timer" data-value="15" role="radio" aria-checked="false">15s</button>
+            <button class="pill active" data-type="timer" data-value="30" role="radio" aria-checked="true">30s</button>
+            <button class="pill" data-type="timer" data-value="60" role="radio" aria-checked="false">60s</button>
+            <button class="pill" data-type="timer" data-value="120" role="radio" aria-checked="false">120s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats Bar -->
+      <div class="stats-bar glass" aria-live="polite" aria-label="Live statistics">
+        <div class="stat-item">
+          <span class="stat-value" id="wpmDisplay">0</span>
+          <span class="stat-label">WPM</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="cpmDisplay">0</span>
+          <span class="stat-label">CPM</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="accuracyDisplay">100%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="mistakesDisplay">0</span>
+          <span class="stat-label">Mistakes</span>
+        </div>
+        <div class="stat-item stat-timer">
+          <span class="stat-value" id="timerDisplay">30</span>
+          <span class="stat-label">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Typing Area -->
+      <div class="typing-card glass" id="typingCard">
+        <!-- Timer ring -->
+        <div class="timer-ring-wrapper" aria-hidden="true">
+          <svg class="timer-ring" viewBox="0 0 120 120">
+            <circle class="timer-ring-bg" cx="60" cy="60" r="54" />
+            <circle class="timer-ring-progress" id="timerRing" cx="60" cy="60" r="54" />
+          </svg>
+          <span class="timer-ring-text" id="timerRingText">30</span>
+        </div>
+
+        <!-- Paragraph display -->
+        <div class="paragraph-wrapper" role="region" aria-label="Text to type">
+          <div class="paragraph" id="paragraph" aria-hidden="true"></div>
+        </div>
+
+        <!-- Hidden input to capture keystrokes -->
+        <input
+          type="text"
+          id="typingInput"
+          class="typing-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Type here to start the test"
+          placeholder="Click here or start typing…"
+          tabindex="0"
+        />
+
+        <!-- Start hint -->
+        <p class="start-hint" id="startHint" aria-live="polite">
+          <kbd>Click</kbd> here or start typing — timer begins on your first keystroke
+        </p>
+
+        <!-- Keyboard shortcuts hint -->
+        <div class="shortcuts-hint" aria-label="Keyboard shortcuts">
+          <span><kbd>Ctrl</kbd>+<kbd>R</kbd> Restart</span>
+          <span><kbd>Esc</kbd> Reset</span>
+          <span><kbd>Enter</kbd> Start Again</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-secondary" id="resetBtn" aria-label="Reset test">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.87"></path></svg>
+          Reset
+        </button>
+        <button class="btn btn-primary" id="newTestBtn" aria-label="Start new test">
+          New Test
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---- LEADERBOARD TAB ---- -->
+    <section id="tab-leaderboard" class="tab-content" aria-label="Leaderboard" hidden>
+      <div class="page-header">
+        <h2 class="page-title">🏆 Leaderboard</h2>
+        <p class="page-subtitle">Your personal best scores over time</p>
+      </div>
+
+      <div class="leaderboard-summary glass">
+        <div class="lb-stat">
+          <span class="lb-stat-value" id="bestWpmDisplay">—</span>
+          <span class="lb-stat-label">Best WPM</span>
+        </div>
+        <div class="lb-stat">
+          <span class="lb-stat-value" id="bestAccuracyDisplay">—</span>
+          <span class="lb-stat-label">Best Accuracy</span>
+        </div>
+        <div class="lb-stat">
+          <span class="lb-stat-value" id="totalTestsDisplay">0</span>
+          <span class="lb-stat-label">Total Tests</span>
+        </div>
+        <div class="lb-stat">
+          <span class="lb-stat-value" id="avgWpmDisplay">—</span>
+          <span class="lb-stat-label">Avg WPM</span>
+        </div>
+      </div>
+
+      <div class="leaderboard-table-wrapper glass">
+        <table class="leaderboard-table" role="table" aria-label="Score history">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">WPM</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Mistakes</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Time</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="leaderboardEmpty">
+          <span class="empty-icon">🎯</span>
+          <p>No scores yet — complete a test to see your results here!</p>
+        </div>
+      </div>
+
+      <div class="leaderboard-actions">
+        <button class="btn btn-danger" id="clearLeaderboardBtn" aria-label="Clear all scores">
+          Clear All Scores
+        </button>
+      </div>
+    </section>
+
+    <!-- ---- PROGRESS TAB ---- -->
+    <section id="tab-progress" class="tab-content" aria-label="Progress charts" hidden>
+      <div class="page-header">
+        <h2 class="page-title">📈 Progress</h2>
+        <p class="page-subtitle">Track how your speed and accuracy improve over time</p>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card glass">
+          <h3 class="chart-title">WPM Over Time</h3>
+          <div class="chart-wrapper">
+            <canvas id="wpmChart" aria-label="WPM over time chart" role="img"></canvas>
+            <div class="chart-empty" id="wpmChartEmpty">Complete more tests to see your progress</div>
+          </div>
+        </div>
+        <div class="chart-card glass">
+          <h3 class="chart-title">Accuracy Over Time</h3>
+          <div class="chart-wrapper">
+            <canvas id="accuracyChart" aria-label="Accuracy over time chart" role="img"></canvas>
+            <div class="chart-empty" id="accuracyChartEmpty">Complete more tests to see your progress</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card glass" style="margin-top: 1.5rem;">
+        <h3 class="chart-title">Performance Distribution</h3>
+        <div class="chart-wrapper chart-wrapper--tall">
+          <canvas id="distributionChart" aria-label="Performance distribution bar chart" role="img"></canvas>
+          <div class="chart-empty" id="distChartEmpty">Complete more tests to see your distribution</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- ACHIEVEMENTS TAB ---- -->
+    <section id="tab-achievements" class="tab-content" aria-label="Achievements" hidden>
+      <div class="page-header">
+        <h2 class="page-title">🏅 Achievements</h2>
+        <p class="page-subtitle">Unlock badges as you improve your typing skills</p>
+      </div>
+
+      <div class="achievements-grid" id="achievementsGrid" role="list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       RESULT MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle" hidden>
+    <div class="modal glass">
+      <div class="modal-header">
+        <div class="result-emoji" id="resultEmoji">🚀</div>
+        <h2 class="modal-title" id="resultModalTitle">Test Complete!</h2>
+        <p class="result-rating" id="resultRating">Advanced</p>
+      </div>
+
+      <div class="result-stats">
+        <div class="result-stat result-stat--primary">
+          <span class="result-stat-value" id="finalWpm">0</span>
+          <span class="result-stat-label">WPM</span>
+        </div>
+        <div class="result-stat result-stat--primary">
+          <span class="result-stat-value" id="finalAccuracy">0%</span>
+          <span class="result-stat-label">Accuracy</span>
+        </div>
+      </div>
+
+      <div class="result-details">
+        <div class="result-detail-item">
+          <span class="result-detail-label">Total Characters</span>
+          <span class="result-detail-value" id="finalChars">0</span>
+        </div>
+        <div class="result-detail-item">
+          <span class="result-detail-label">Correct Characters</span>
+          <span class="result-detail-value correct-color" id="finalCorrect">0</span>
+        </div>
+        <div class="result-detail-item">
+          <span class="result-detail-label">Wrong Characters</span>
+          <span class="result-detail-value wrong-color" id="finalWrong">0</span>
+        </div>
+        <div class="result-detail-item">
+          <span class="result-detail-label">Total Mistakes</span>
+          <span class="result-detail-value" id="finalMistakes">0</span>
+        </div>
+        <div class="result-detail-item">
+          <span class="result-detail-label">CPM</span>
+          <span class="result-detail-value" id="finalCpm">0</span>
+        </div>
+        <div class="result-detail-item">
+          <span class="result-detail-label">Time</span>
+          <span class="result-detail-value" id="finalTime">0s</span>
+        </div>
+      </div>
+
+      <!-- New achievement unlocked notification -->
+      <div class="new-achievement" id="newAchievement" hidden>
+        <span class="achievement-badge-icon" id="newAchievementIcon">🏅</span>
+        <div>
+          <strong>Achievement Unlocked!</strong>
+          <p id="newAchievementName">First Test</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalLeaderboardBtn">View Leaderboard</button>
+        <button class="btn btn-primary" id="modalRestartBtn">
+          Try Again
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.87"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SETTINGS PANEL (slide-in drawer)
+  ============================================================ -->
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-label="Settings" aria-hidden="true">
+    <div class="settings-header">
+      <h2 class="settings-title">Settings</h2>
+      <button class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+
+      <!-- Theme -->
+      <div class="setting-group">
+        <label class="setting-label">Theme</label>
+        <div class="theme-grid" role="radiogroup" aria-label="Select theme">
+          <button class="theme-btn active" data-theme="dark" role="radio" aria-checked="true" aria-label="Dark theme">
+            <span class="theme-preview theme-preview--dark"></span>
+            <span>Dark</span>
+          </button>
+          <button class="theme-btn" data-theme="light" role="radio" aria-checked="false" aria-label="Light theme">
+            <span class="theme-preview theme-preview--light"></span>
+            <span>Light</span>
+          </button>
+          <button class="theme-btn" data-theme="blue" role="radio" aria-checked="false" aria-label="Blue theme">
+            <span class="theme-preview theme-preview--blue"></span>
+            <span>Blue</span>
+          </button>
+          <button class="theme-btn" data-theme="purple" role="radio" aria-checked="false" aria-label="Purple theme">
+            <span class="theme-preview theme-preview--purple"></span>
+            <span>Purple</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Font Size -->
+      <div class="setting-group">
+        <label class="setting-label" for="fontSizeSlider">
+          Font Size
+          <span class="setting-value" id="fontSizeValue">18px</span>
+        </label>
+        <input
+          type="range"
+          id="fontSizeSlider"
+          class="range-slider"
+          min="14"
+          max="28"
+          value="18"
+          step="1"
+          aria-valuemin="14"
+          aria-valuemax="28"
+          aria-valuenow="18"
+          aria-valuetext="18 pixels"
+        />
+        <div class="range-labels"><span>Small</span><span>Large</span></div>
+      </div>
+
+      <!-- Default Timer -->
+      <div class="setting-group">
+        <label class="setting-label">Default Timer</label>
+        <div class="pill-group" role="radiogroup" aria-label="Default timer">
+          <button class="pill" data-type="settings-timer" data-value="15" role="radio" aria-checked="false">15s</button>
+          <button class="pill active" data-type="settings-timer" data-value="30" role="radio" aria-checked="true">30s</button>
+          <button class="pill" data-type="settings-timer" data-value="60" role="radio" aria-checked="false">60s</button>
+          <button class="pill" data-type="settings-timer" data-value="120" role="radio" aria-checked="false">120s</button>
+        </div>
+      </div>
+
+      <!-- Default Difficulty -->
+      <div class="setting-group">
+        <label class="setting-label">Default Difficulty</label>
+        <div class="pill-group" role="radiogroup" aria-label="Default difficulty">
+          <button class="pill active" data-type="settings-difficulty" data-value="easy" role="radio" aria-checked="true">Easy</button>
+          <button class="pill" data-type="settings-difficulty" data-value="medium" role="radio" aria-checked="false">Medium</button>
+          <button class="pill" data-type="settings-difficulty" data-value="hard" role="radio" aria-checked="false">Hard</button>
+        </div>
+      </div>
+
+      <!-- Sound -->
+      <div class="setting-group">
+        <label class="setting-label">Sound Effects</label>
+        <label class="toggle-switch" for="soundSettingToggle">
+          <input type="checkbox" id="soundSettingToggle" checked aria-label="Enable sound effects" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Enabled</span>
+        </label>
+      </div>
+
+      <!-- High Contrast -->
+      <div class="setting-group">
+        <label class="setting-label">High Contrast</label>
+        <label class="toggle-switch" for="highContrastToggle">
+          <input type="checkbox" id="highContrastToggle" aria-label="Enable high contrast mode" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Disabled</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <button class="btn btn-secondary w-full" id="resetSettingsBtn">Reset to Defaults</button>
+      </div>
+    </div>
+  </aside>
+  <div class="settings-overlay" id="settingsOverlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       TOAST NOTIFICATIONS
+  ============================================================ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
